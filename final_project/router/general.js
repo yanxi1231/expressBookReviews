@@ -5,8 +5,6 @@ let users = require("./auth_users.js").users;
 const public_users = express.Router();
 
 
-
-
 public_users.post("/register", (req,res) => {
     const { username, password } = req.body;
 
@@ -17,20 +15,13 @@ public_users.post("/register", (req,res) => {
 
     // Check if username already exists
     const userExists = users.find(user => user.username === username);
-
     if (userExists) {
         return res.status(409).json({ message: "Username already exists. Please choose another." });
     }
 
     // Register the new user
     users.push({ username, password });
-
     return res.status(201).json({ message: "User registered successfully." });
-});
-
-// Get the book list available in the shop
-public_users.get('/',function (req, res) {
-    myPromise.then(() => {return res.status(200).json(books)})
 });
 
 //Creating a promise method. The promise will get resolved when timer times out after 6 seconds.
@@ -39,6 +30,7 @@ let myPromise = new Promise((resolve,reject) => {
       resolve("Promise resolved")
     },6000)})
 
+// Get the book list available in the shop
 public_users.get('/', function (req, res) {
     myPromise.then(() => {
         return res.status(200).json(books);
@@ -55,12 +47,11 @@ public_users.get('/isbn/:isbn',function (req, res) {
             return res.status(200).json(books[isbn]);
         }).catch((error) => {
             return res.status(500).json({ message: "Error fetching books", error });
-        });
-        
+        });        
     } else {
         return res.status(404).json({ message: "Book not found for this ISBN." });
     }
- });
+});
   
 // Get book details based on author
 public_users.get('/author/:author', function (req, res) {
@@ -87,7 +78,6 @@ public_users.get('/author/:author', function (req, res) {
         return res.status(404).json({ message: "No books found by this author." });
     }
 });
-
 
 // Get all books based on title
 public_users.get('/title/:title', function (req, res) {
